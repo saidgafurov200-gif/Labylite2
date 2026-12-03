@@ -11,7 +11,7 @@
     "client": ["ru.labylite.LabyLiteClient"]
   },
   "depends": {
-    "fabricloader": ">=0.19.5",
+    "fabricloader": ">=0.19.3",
     "minecraft": "~26.2",
     "java": ">=25",
     "fabric-api": "*"
