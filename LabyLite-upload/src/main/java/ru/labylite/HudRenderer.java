@@ -1,0 +1,32 @@
+package ru.labylite;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import ru.labylite.ui.HudEditorScreen;
+import ru.labylite.widgets.Widget;
+import ru.labylite.widgets.Widgets;
+
+public final class HudRenderer {
+    public static int sw() { return (int) (Minecraft.getInstance().getWindow().getGuiScaledWidth() / Config.I.scale); }
+    public static int sh() { return (int) (Minecraft.getInstance().getWindow().getGuiScaledHeight() / Config.I.scale); }
+    public static int px(Widget w) { return Math.round(w.cfg().x * Math.max(0, sw() - w.w)); }
+    public static int py(Widget w) { return Math.round(w.cfg().y * Math.max(0, sh() - w.h)); }
+
+    /** Вызывается из HudElementRegistry каждый кадр */
+    public static void render(GuiGraphicsExtractor g) {
+        Minecraft mc = Minecraft.getInstance();
+        if (!Config.I.hud || mc.gui.hud.isHidden() || mc.player == null || mc.level == null) return;
+        if (mc.gui.screen() instanceof HudEditorScreen) return;
+        Stats.poll(mc);
+        draw(g, false);
+    }
+
+    public static void draw(GuiGraphicsExtractor g, boolean preview) {
+        Gfx.push(g, 0, 0, Config.I.scale);
+        for (Widget wd : Widgets.ALL) {
+            if (!wd.enabled()) continue;
+            wd.render(g, px(wd), py(wd), preview);
+        }
+        Gfx.pop(g);
+    }
+}
